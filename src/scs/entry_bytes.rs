@@ -32,7 +32,7 @@ pub fn check(container_len: i64, entry: &Entry, decodes_here: bool) -> Option<&'
         return Some(EXPANDS);
     }
     if !decodes_here {
-        return None;
+        return if entry.size > 0 && entry.stored > i32::MAX as i64 { Some(TOO_LARGE_STORED) } else { None };
     }
     if entry.size > MOST_DECODED {
         return Some(TOO_LARGE_COMPRESSED);
