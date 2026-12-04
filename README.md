@@ -24,6 +24,7 @@ What it lists:
   `zlib`, `blockSize` its declared size, `blocks` its stored length). A compressed file of size 0 is listed stored.
 - A file that is encrypted, whose bytes lie outside the archive, whose two sizes differ while stored, that is
   compressed and declares more than 2 GiB, or that declares bytes with no stored bytes is a problem line, in the C# reader's words.
+  So is a compressed file stored in more than 2 GiB, which the C# reader lists with a negative block length.
 
 What it leaves out, as the C# reader does in both of its modes: a file no folder listing names, a packed texture (a
 version 2 entry described by image or mip records) and a file in a codec other than stored or zlib (GDeflate). They
